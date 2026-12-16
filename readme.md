@@ -18,6 +18,24 @@ document.head.appendChild(baseTag);
 ## Features
 - Responsive design
 
+## FlexSearch indexing workflow
+
+Only HTML files whose `<head>` contains `flex-search-index="true"` are included in
+the static search index. The current indexed pages are marked this way in the
+project root and in `temp/html_to_process`.
+
+To update the index:
+
+1. Edit the indexed HTML file.
+2. Copy it to `temp/html_to_process` if necessary.
+3. Run `python flexsearch_json_generator.py` from the `temp` directory.
+4. Copy the generated HTML files and `pages.json` to their deployment locations.
+
+Existing generated IDs are preserved. New IDs continue above the highest
+numeric ID found in the input HTML files and the existing `pages.json`. Files
+without the `flex-search-index` attribute are left unchanged and excluded from
+the index.
+
 ## Technologies
 - HTML, CSS, JavaScript, Bootstrap
 - Static search module based on Flexsearch

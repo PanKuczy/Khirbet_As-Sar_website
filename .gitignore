@@ -1,5 +1,8 @@
 #templates and backups
 /temp
+!/temp/
+/temp/*
+!/temp/flexsearch_json_generator.py
 /layouts/templates.html
 /layouts/snippets.html
 /backup
